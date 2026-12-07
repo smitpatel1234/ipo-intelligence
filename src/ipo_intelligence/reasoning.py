@@ -29,7 +29,7 @@ def compare_ipos(api_key: str, model: str, companies: list[str], chunks: list[Re
     response = client.models.generate_content(
         model=model, contents=prompt,
         config=types.GenerateContentConfig(response_mime_type="application/json",
-                                           response_schema=ComparisonReport, temperature=0.1))
+                                           response_schema=ComparisonReport))
     logger.info("Gemini response received; validating structured report")
     report = response.parsed if response.parsed else ComparisonReport.model_validate_json(response.text)
     from .finance import calculate_ratios
