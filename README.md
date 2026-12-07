@@ -16,6 +16,16 @@ Copy-Item .env.example .env
 
 Set `GEMINI_API_KEY` in `.env`. The first embedding run downloads `all-MiniLM-L6-v2`. Gemini API usage may be subject to Google's current terms and quotas; no paid service is installed or purchased by this project.
 
+## Deploy on Streamlit Community Cloud
+
+The repository is ready to deploy from `main` with `app.py` as the entrypoint. In Community Cloud, create an app from `smitpatel1234/ipo-intelligence`, select Python 3.12 in Advanced settings, and add the following in the app's **Secrets** settings:
+
+```toml
+GEMINI_API_KEY = "your_key_here"
+```
+
+Never add the real key to GitHub. Set the app to private unless you intend to expose it publicly. Local Chroma files are not guaranteed to persist on Community Cloud, so uploaded filings may need to be re-ingested after an app restart. The Gemini project must be eligible for API use; an API key cannot bypass a project-level free-tier restriction.
+
 ## Run
 
 ```powershell
