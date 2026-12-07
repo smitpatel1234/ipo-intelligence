@@ -25,6 +25,8 @@ st.caption("Evidence-based comparison of Indian IPO offer documents. This is res
 
 with st.sidebar:
     st.header("Document library")
+    if not settings.gemini_api_key:
+        st.warning("Set GEMINI_API_KEY in `.env` locally or in Streamlit Cloud app secrets before comparing.")
     uploads = st.file_uploader("Upload DRHP / RHP PDFs", type="pdf", accept_multiple_files=True)
     company_names = st.text_input("Issuer names, in upload order (comma separated)",
                                   placeholder="Example: Acme Industries, Sample Technologies")
