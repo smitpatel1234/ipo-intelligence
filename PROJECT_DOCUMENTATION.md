@@ -20,7 +20,11 @@ The Streamlit progress bar reports the current PDF, stage, and number of remaini
 
 ## Configuration
 
-Copy `.env.example` to `.env` and set `GEMINI_API_KEY`. Optional variables configure the model, embedding model, Chroma path, chunk size, overlap, and retrieval top-k. Never commit `.env`, PDFs, or local Chroma data.
+Copy `.env.example` to `.env` and set `GEMINI_API_KEY`. In Streamlit Community Cloud, configure the same key through the app's Secrets settings; `config.py` reads Streamlit secrets when no environment variable is set. Optional variables configure the model, embedding model, Chroma path, chunk size, overlap, and retrieval top-k. Never commit `.env`, PDFs, or local Chroma data.
+
+## Streamlit Community Cloud Deployment
+
+Deploy repository `smitpatel1234/ipo-intelligence`, branch `main`, entrypoint `app.py`, using Python 3.12. In Advanced settings, provide the secret as TOML (`GEMINI_API_KEY = "..."`). Keep the app private unless public access is intended. Community Cloud does not guarantee persistence for files written at runtime, so re-ingest documents after a restart if the Chroma directory has been cleared.
 
 ## Run and Verify
 
